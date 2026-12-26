@@ -1,0 +1,33 @@
+
+# Python environments
+venv/
+.venv/
+tfenv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+
+# Logs
+logs/
+
+# Model backup files
+ai_model/model/*backup*.h5
+ai_model/model/*pre_*.h5
+test_artifact_tool.pptx
+# Datasets
+raw_datasets/
+
+# Uploaded forensic evidence
+uploads/
+
+# Temporary outputs
+outputs/
+
+# Test files
+test_artifact_tool.pptx
+ai_model/dataset/
+.codex/

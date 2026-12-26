@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Result - ForenShield</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a href="/" class="topbar-brand">
+      <div class="logo-mark">FS</div>
+      <span class="logo-name">ForenShield</span>
+    </a>
+    <div class="topbar-actions">
+      <a href="/" class="t-icon" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M9 20v-6h6v6"/></svg></a>
+    </div>
+  </nav>
+
+  <div style="padding-top:calc(var(--nav-h) + 24px);">
+    <div class="result-wrap">
+      <div id="loadingState" class="result-card">
+        <div class="spinner" style="margin:0 auto 16px;"></div>
+        <p style="color:var(--text2);">Loading result...</p>
+      </div>
+
+      <div id="allowedState" class="result-card allowed hidden">
+        <div class="result-icon"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <span class="badge badge-success" style="margin-bottom:12px;">Published</span>
+        <h2>Photo posted</h2>
+        <p>Your image passed the safety check.</p>
+        <div id="allowedEmailMessage" class="email-preview hidden"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="/" class="btn btn-primary">View Feed</a>
+          <a href="/upload" class="btn btn-secondary">Post Another</a>
+        </div>
+      </div>
+
+      <div id="blockedState" class="result-card blocked hidden">
+        <div class="result-icon"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></div>
+        <span class="badge badge-danger" style="margin-bottom:12px;">Blocked</span>
+        <h2>Photo not posted</h2>
+        <p id="blockedReason">Our system detected signs of image manipulation.</p>
+        <div id="reasonList" style="text-align:left;margin:0 auto 22px;max-width:380px;"></div>
+        <div id="blockedEmailMessage" class="email-preview hidden"></div>
+        <div id="reviewRequestBox" class="alert hidden" style="max-width:420px;margin:0 auto 18px;text-align:left;"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="/upload" class="btn btn-primary">Try Another Photo</a>
+          <button id="requestReviewBtn" class="btn btn-secondary" type="button">Request Review</button>
+          <a href="/" class="btn btn-secondary">Go Home</a>
+        </div>
+      </div>
+
+      <div id="errorState" class="result-card hidden">
+        <div class="result-icon"><svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+        <h2>Something went wrong</h2>
+        <p id="errorMsg">Could not load the result. Please try again.</p>
+        <a href="/" class="btn btn-secondary">Go Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/result.js"></script>
+</body>
+</html>

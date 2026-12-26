@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — ForenShield</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Admin Topbar -->
+  <nav class="topbar" style="border-bottom-color:rgba(239,68,68,.3);">
+    <div class="topbar-brand">
+      <div class="logo-mark" style="background:linear-gradient(135deg,#ef4444,#dc2626);">FS</div>
+      <span class="logo-name" style="background:linear-gradient(135deg,#ef4444,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Admin Dashboard</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="admin-badge" style="display:inline-block;">🔒 Admin</span>
+      <button class="t-icon" id="logoutBtn" title="Logout">🚪</button>
+    </div>
+  </nav>
+
+  <div style="padding-top:var(--nav-h);">
+    <div class="dash-wrap">
+
+      <div class="dash-header">
+        <div>
+          <h1 style="font-size:1.2rem;font-weight:700;">Analysis Records</h1>
+          <p style="font-size:.8rem;color:var(--text3);margin-top:2px;">Full forensic data — admin only</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="loadDashboard()">↻ Refresh</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><div class="s-num" id="s-total">—</div><div class="s-label">Total Uploads</div></div>
+        <div class="stat-card"><div class="s-num" id="s-real">—</div><div class="s-label">Real Images</div></div>
+        <div class="stat-card"><div class="s-num" id="s-ai">—</div><div class="s-label">AI Manipulated</div></div>
+        <div class="stat-card"><div class="s-num" id="s-morph">—</div><div class="s-label">Manually Morphed</div></div>
+        <div class="stat-card"><div class="s-num" id="s-low">—</div><div class="s-label">Low Risk (Allowed)</div></div>
+        <div class="stat-card"><div class="s-num" id="s-high">—</div><div class="s-label">High Risk (Blocked)</div></div>
+        <div class="stat-card"><div class="s-num" id="s-review">—</div><div class="s-label">Pending Reviews</div></div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <div class="table-head">
+          <h3>Recent Analyses</h3>
+          <span id="recordCount" style="font-size:.78rem;color:var(--text3);"></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="dataTable">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>User</th>
+                <th>Classification</th>
+                <th>Confidence</th>
+                <th>Risk Score</th>
+                <th>Risk Level</th>
+                <th>Action</th>
+                <th>Review</th>
+                <th>Timestamp</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr><td colspan="10" style="text-align:center;padding:32px;color:var(--text3);">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal-bg hidden">
+    <div class="modal" style="max-width:620px;max-height:80vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3>Forensic Details</h3>
+        <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="btn-ghost btn btn-sm">✕</button>
+      </div>
+      <pre id="detailContent" style="font-size:.72rem;background:var(--surface2);padding:16px;border-radius:var(--r-md);overflow:auto;white-space:pre-wrap;color:var(--text2);border:1px solid var(--border);"></pre>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

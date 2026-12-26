@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — ForenShield</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="admin-page" style="display:flex;align-items:center;justify-content:center;min-height:100vh;position:relative;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(239,68,68,.12) 0%,transparent 60%);pointer-events:none;"></div>
+    <div class="admin-card" style="position:relative;z-index:1;animation:fadeUp .5s ease;">
+      <div class="login-logo" style="margin-bottom:20px;">
+        <div class="logo-mark">FS</div>
+        <span class="logo-name">ForenShield</span>
+      </div>
+      <div style="text-align:center;margin-bottom:24px;">
+        <span class="admin-badge">🔒 Admin Portal</span>
+        <h1 style="font-size:1.15rem;font-weight:700;margin-top:8px;">Administrator Login</h1>
+        <p class="sub" style="color:var(--text3);font-size:.82rem;margin-top:4px;">Restricted access — admin credentials required</p>
+      </div>
+      <div id="loginMsg"></div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminUser">Username</label>
+          <input id="adminUser" type="text" placeholder="admin" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="adminPass">Password</label>
+          <input id="adminPass" type="password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button class="btn btn-danger btn-block" type="submit" style="background:rgba(239,68,68,.9);color:#fff;margin-top:4px;">
+          🔓 Sign In as Admin
+        </button>
+      </form>
+      <div style="text-align:center;margin-top:20px;">
+        <a href="/" style="font-size:.8rem;color:var(--text3);">← Back to main site</a>
+      </div>
+    </div>
+  </div>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Post - ForenShield</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a href="/" class="topbar-brand">
+      <div class="logo-mark">FS</div>
+      <span class="logo-name">ForenShield</span>
+    </a>
+    <div class="topbar-actions">
+      <a href="/" class="t-icon" title="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M9 20v-6h6v6"/></svg></a>
+      <a href="/upload" class="t-icon active" title="New Post" aria-label="New Post"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg></a>
+    </div>
+  </nav>
+
+  <div style="padding-top:calc(var(--nav-h) + 24px);">
+    <div class="upload-wrap">
+      <div class="upload-box">
+        <div class="upload-header">
+          <a href="/" class="btn-ghost btn btn-sm">Back</a>
+          <div>
+            <h2>Create New Post</h2>
+            <p style="font-size:.78rem;color:var(--text3);margin-top:3px;">Your image is checked before it appears on the feed.</p>
+          </div>
+        </div>
+
+        <div id="stepDrop">
+          <div class="drop-zone" id="dropZone">
+            <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M20 16.5V20H4v-3.5"/></svg></div>
+            <h3>Choose a photo to post</h3>
+            <p>Drag and drop here, or click to choose from your device.</p>
+            <p style="margin-top:8px;font-size:.75rem;">JPG, PNG, GIF, BMP, TIFF - max 16 MB</p>
+            <input type="file" id="fileInput" accept="image/*" style="display:none;">
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;">
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
+              <button type="button" id="chooseFileBtn" class="btn btn-secondary btn-sm">Choose File</button>
+              <button type="button" id="takePhotoBtn" class="btn btn-primary btn-sm">
+                <svg viewBox="0 0 24 24" style="width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M4 7h4l2-3h4l2 3h4v13H4V7z"/><circle cx="12" cy="13" r="4"/></svg>
+                Take Photo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="stepPreview" class="hidden">
+          <div class="preview-wrap">
+            <img id="previewImg" src="" alt="Selected photo preview" class="preview-img">
+          </div>
+          <div class="upload-form">
+            <p id="fileInfo" style="font-size:.78rem;color:var(--text3);"></p>
+            <div class="form-group">
+              <label for="captionInput">Caption</label>
+              <textarea id="captionInput" placeholder="Write a caption..." rows="3"></textarea>
+            </div>
+            <div id="uploadAlert"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="postBtn" class="btn btn-primary" style="flex:1;min-width:180px;">Run Safety Check</button>
+              <button id="resetBtn" class="btn btn-secondary">Change Photo</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="stepChecking" class="hidden">
+          <div class="progress-wrap" style="padding:48px 24px;">
+            <div class="spinner" style="margin-bottom:20px;"></div>
+            <p style="font-weight:600;margin-bottom:8px;">Checking image before posting<span class="dots"></span></p>
+            <p style="font-size:.8rem;color:var(--text3);margin-bottom:20px;">Model prediction and forensic checks are running now.</p>
+            <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/upload.js"></script>
+</body>
+</html>

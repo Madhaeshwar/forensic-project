@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ForenShield - Safe Social</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section id="loginScreen" class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-mark">FS</div>
+      <span class="logo-name">ForenShield</span>
+    </div>
+    <h2>Sign in</h2>
+    <p class="sub">Use your ForenShield account</p>
+    <div id="loginAlert"></div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginUser">Email or username</label>
+        <input id="loginUser" type="text" placeholder="Enter email or username" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" placeholder="Enter password" required autocomplete="current-password">
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="showLoginPass">
+        <span>Show password</span>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit" style="margin-top:18px;">Sign In</button>
+    </form>
+    <div class="auth-actions">
+      <button class="btn btn-ghost" type="button" id="goSignup">Create account</button>
+      <button class="btn btn-ghost" type="button" id="forgotBtn">Forgot password?</button>
+    </div>
+  </div>
+</section>
+
+<section id="signupScreen" class="login-page hidden">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-mark">FS</div>
+      <span class="logo-name">ForenShield</span>
+    </div>
+    <h2>Create account</h2>
+    <p class="sub">Create your secure ForenShield account</p>
+    <div id="signupAlert"></div>
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="signupUser">Username</label>
+        <input id="signupUser" type="text" placeholder="choose a username" required maxlength="30">
+      </div>
+      <div class="form-group">
+        <label for="signupName">Display name</label>
+        <input id="signupName" type="text" placeholder="Your Name" required maxlength="40">
+      </div>
+      <div class="form-group">
+        <label for="signupEmail">Email</label>
+        <input id="signupEmail" type="email" placeholder="you@example.com" required maxlength="120" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="signupPass">Password</label>
+        <input id="signupPass" type="password" placeholder="8+ chars, A-Z, a-z, 0-9, symbol" required minlength="8">
+        <small class="field-hint">Use uppercase, lowercase, number, and special character.</small>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+    </form>
+    <div class="login-alt">Already have an account? <button id="goLogin">Sign in</button></div>
+  </div>
+</section>
+
+<section id="appShell" class="hidden">
+  <nav class="topbar">
+    <a href="/" class="topbar-brand">
+      <div class="logo-mark">FS</div>
+      <span class="logo-name">ForenShield</span>
+    </a>
+    <div class="topbar-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" placeholder="Search posts...">
+    </div>
+    <div class="topbar-actions">
+      <button class="t-icon active" title="Home" onclick="showPanel('feed')" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M9 20v-6h6v6"/></svg></button>
+      <a href="/upload" class="t-icon" title="New Post" aria-label="New Post"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg></a>
+      <button class="t-icon" title="Profile" onclick="showPanel('profile')" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></button>
+      <div id="topAvatar" class="t-avatar">U</div>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <button class="s-link active" id="sNav-feed" onclick="showPanel('feed')">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M9 20v-6h6v6"/></svg></span> Home
+        </button>
+        <a href="/upload" class="s-link">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span> Create Post
+        </a>
+        <button class="s-link" id="sNav-profile" onclick="showPanel('profile')">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></span> Profile
+        </button>
+        <div class="s-divider"></div>
+        <button class="s-link" id="sNav-saved" onclick="showPanel('saved')">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg></span> Saved
+        </button>
+        <button class="s-link" id="sNav-settings" onclick="showPanel('settings')">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6l-.04.05a2 2 0 0 1-3.92-.02L10 20a1.7 1.7 0 0 0-1-.6 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1l-.05-.04a2 2 0 0 1 .02-3.92L4 10a1.7 1.7 0 0 0 .6-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6l.04-.05a2 2 0 0 1 3.92.02L14 4a1.7 1.7 0 0 0 1 .6 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.2.38.4.72.6 1l.05.04a2 2 0 0 1-.02 3.92L20 14c-.2.28-.4.62-.6 1z"/></svg></span> Settings
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-user" onclick="showPanel('profile')">
+          <div id="sideAvatar" class="t-avatar" style="width:34px;height:34px;font-size:.75rem;">U</div>
+          <div class="u-info">
+            <div id="sideUsername" class="s-link" style="padding:0;background:none;font-size:.82rem;font-weight:600;color:var(--text)">user</div>
+            <div class="u-handle" style="font-size:.72rem;color:var(--text3)">@user</div>
+          </div>
+        </div>
+        <button class="s-link" onclick="logout()" style="margin-top:4px;">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span> Log out
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div id="feedPanel" class="feed-wrap">
+        <article class="compose-card">
+          <div id="composerAvatar" class="p-avatar">U</div>
+          <a href="/upload" class="compose-input">Share a verified photo...</a>
+          <a href="/upload" class="btn btn-primary btn-sm">Post</a>
+        </article>
+        <div id="feedAlert"></div>
+        <div id="feedList">
+          <div class="page-loading"><div class="spinner"></div><p>Loading feed...</p></div>
+        </div>
+      </div>
+
+      <div id="profilePanel" class="profile-wrap hidden">
+        <div class="profile-header">
+          <div id="profAvatar" class="profile-avatar-lg">U</div>
+          <div class="profile-info">
+            <h2 id="profName">Username</h2>
+            <p class="bio" id="profBio">Safe photo sharing</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+              <button id="changeAvatarBtn" class="btn btn-secondary btn-sm" type="button">Add Profile Picture</button>
+              <button id="removeAvatarBtn" class="btn btn-ghost btn-sm" type="button">Remove</button>
+              <input id="avatarInput" type="file" accept="image/*" style="display:none;">
+            </div>
+            <div class="profile-stats">
+              <div class="stat-item"><strong id="profPostCount">0</strong><span>Posts</span></div>
+              <div class="stat-item"><strong id="profAllowed">0</strong><span>Published</span></div>
+              <div class="stat-item"><strong id="profBlocked">0</strong><span>Blocked</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="profile-tabs">
+          <button class="tab-btn active" data-tab="posts">Posts</button>
+          <button class="tab-btn" data-tab="saved">Saved</button>
+        </div>
+        <div id="profileGrid" class="post-grid"></div>
+        <div id="savedGrid" class="post-grid hidden"></div>
+      </div>
+
+      <div id="savedPanel" class="feed-wrap hidden">
+        <h2 style="margin-bottom:16px;font-size:1rem;font-weight:600;">Saved Posts</h2>
+        <div id="savedFeedList"></div>
+      </div>
+
+      <div id="settingsPanel" class="feed-wrap hidden">
+        <div class="settings-card">
+          <h2 style="font-size:1.15rem;margin-bottom:4px;">Settings</h2>
+          <p style="color:var(--text3);font-size:.85rem;margin-bottom:12px;">Control your ForenShield experience.</p>
+          <div class="settings-row">
+            <div>
+              <h3>Light mode</h3>
+              <p>Switch between dark and light interface.</p>
+            </div>
+            <button id="themeSwitch" class="switch" type="button" aria-label="Toggle light mode"></button>
+          </div>
+          <div class="settings-row">
+            <div>
+              <h3>Pre-upload protection</h3>
+              <p>Every post is screened before it reaches the public feed.</p>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          <div class="settings-row">
+            <div>
+              <h3>Account</h3>
+              <p id="settingsAccount">Signed in as user</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+              <button class="btn btn-secondary btn-sm" onclick="showPanel('profile')">Edit Profile</button>
+              <button class="btn btn-secondary btn-sm" onclick="logout()">Log out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<div id="lightbox" class="modal-bg hidden" onclick="closeLightbox(event)">
+  <div class="modal" style="max-width:560px;padding:0;overflow:hidden;">
+    <img id="lightboxImg" src="" alt="" style="width:100%;max-height:70vh;object-fit:contain;background:#000;">
+    <div style="padding:16px;">
+      <p id="lightboxCaption" style="font-size:.875rem;color:var(--text2);"></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/feed.js"></script>
+</body>
+</html>
